@@ -73,7 +73,9 @@
 WARNING: 注意是依赖 velocity 2系列版本 , 和velocity 1系列不兼容
 
 
-### 使用 POI excel 功能 (com.feilong.excel.ExcelReaderUtil  com.feilong.excel.ExcelWriteUtil)
+### 使用 POI excel 功能 
+
+.com.feilong.excel.ExcelReaderUtil  com.feilong.excel.ExcelWriteUtil
 
 需要自行依赖
 
