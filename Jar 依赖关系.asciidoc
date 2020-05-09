@@ -54,6 +54,13 @@
     <artifactId>commons-codec</artifactId>
     <version>1.12</version>
 </dependency>
+
+<!-- for com.feilong.security.oneway.Sm3Util -->
+<dependency>
+	<groupId>org.bouncycastle</groupId>
+	<artifactId>bcprov-jdk15on</artifactId>
+	<version>1.55</version>
+</dependency>
 ```
 
 
@@ -117,6 +124,13 @@ WARNING: 注意是依赖 velocity 2系列版本 , 和velocity 1系列不兼容
 	<groupId>org.apache.commons</groupId>
 	<artifactId>commons-digester3</artifactId>
 	<version>3.2</version>
+</dependency>
+
+<!-- version 不限制-->
+<dependency>
+	<groupId>org.springframework</groupId>
+	<artifactId>spring-core</artifactId>
+	<version>4.3.27.RELEASE</version>
 </dependency>
 ```
 
@@ -246,5 +260,33 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
             <artifactId>cxf-rt-core</artifactId>
         </exclusion>
     </exclusions>
+</dependency>
+```
+
+### spring xml customer tag
+
+
+```XML
+<feilong:accessor-cookie id="cookieAccessor" name="aaa" httpOnly="true" maxAge="#{T(com.feilong.core.TimeInterval).SECONDS_PER_YEAR}" />
+```
+
+```XML
+<!-- spring-beans version 不限制 -->
+<dependency>
+	<groupId>org.springframework</groupId>
+	<artifactId>spring-beans</artifactId>
+	<version>4.3.27.RELEASE</version>
+</dependency>
+```
+
+### 配置式组件
+
+
+```XML
+<!-- spring-expression version 不限制 -->
+<dependency>
+	<groupId>org.springframework</groupId>
+	<artifactId>spring-expression</artifactId>
+	<version>4.3.27.RELEASE</version>
 </dependency>
 ```
