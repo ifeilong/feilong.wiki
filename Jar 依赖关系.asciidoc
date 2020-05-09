@@ -17,7 +17,8 @@
 
 ## 可选依赖
 
-### 使用 XML 功能 (com.feilong.xml.XmlUtil)
+### 使用 XML 功能 
+.com.feilong.xml.XmlUtil
 
 需要自行依赖
 
@@ -29,7 +30,8 @@
 </dependency>
 ```
 
-### 使用 压缩解压缩 功能 (com.feilong.zip.CompressZipHandler , com.feilong.zip.CompressUnzipHandler)
+### 使用 压缩解压缩 功能 
+.com.feilong.zip.CompressZipHandler , com.feilong.zip.CompressUnzipHandler
 
 需要自行依赖
 
@@ -41,7 +43,8 @@
 </dependency>
 ```
 
-### 使用 加密解密 功能 (com.feilong.security.oneway.MD5Util com.feilong.security.oneway.SHA1Util com.feilong.security.symmetric.AesUtil 等)
+### 使用 加密解密 功能 
+.com.feilong.security.oneway.MD5Util com.feilong.security.oneway.SHA1Util com.feilong.security.symmetric.AesUtil 等
 
 需要自行依赖
 
@@ -54,7 +57,8 @@
 ```
 
 
-### 使用 velocity 模板 功能 (com.feilong.template.TemplateUtil)
+### 使用 velocity 模板 功能 
+.com.feilong.template.TemplateUtil
 
 需要自行依赖
 
@@ -118,7 +122,8 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
 
 
-### 使用 SFTP 功能 (com.feilong.net.filetransfer.sftp.SFTPFileTransfer)
+### 使用 SFTP 功能 
+.com.feilong.net.filetransfer.sftp.SFTPFileTransfer
 
 需要自行依赖
 
@@ -131,7 +136,8 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 ```
 
 
-### 使用 FTP 功能 (com.feilong.net.filetransfer.sftp.SFTPFileTransfer)
+### 使用 FTP 功能 
+.com.feilong.net.filetransfer.sftp.SFTPFileTransfer
 
 需要自行依赖
 
@@ -144,7 +150,8 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 ```
 
 
-### 使用 email 功能 (com.feilong.net.mail.DefaultMailSender)
+### 使用 email 功能 
+.com.feilong.net.mail.DefaultMailSender
 
 需要自行依赖
 
@@ -157,7 +164,8 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
 ```
 
-### 使用 Jsoup 功能 (com.feilong.net.jsoup.JsoupUtil)
+### 使用 Jsoup 功能 
+.com.feilong.net.jsoup.JsoupUtil
 
 需要自行依赖
 
@@ -169,7 +177,8 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 </dependency>
 ```
 
-### 使用 HTTP 功能 (com.feilong.net.http.HttpClientUtil)
+### 使用 HTTP 功能 
+.com.feilong.net.http.HttpClientUtil
 
 需要自行依赖
 
@@ -194,7 +203,9 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 </dependency>
 ```
 
-### 使用 CXF 功能 (com.feilong.net.cxf.JaxWsDynamicClientUtil)
+### 使用 CXF 功能 
+
+.com.feilong.net.cxf.JaxWsDynamicClientUtil
 
 需要自行依赖
 
