@@ -114,6 +114,8 @@ WARNING: 注意是依赖 velocity 2系列版本 , 和velocity 1系列不兼容
 </dependency>
 ```
 
+WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
+
 
 
 ### 使用 SFTP 功能 (com.feilong.net.filetransfer.sftp.SFTPFileTransfer)
