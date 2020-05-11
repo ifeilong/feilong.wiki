@@ -60,18 +60,38 @@ WARNING: 3.X的jar包与jdk1.8的不兼容，需要换用4.x的包再加载部�
 
 ## apache
 
+### link:https://github.com/apache/commons-lang/blob/master/RELEASE-NOTES.txt[commons-lang3,window=_blank]
+
 |===
 |version | Supported Java Versions
-|link:https://github.com/apache/commons-lang/blob/master/RELEASE-NOTES.txt[commons-lang3,window=_blank] 3.9 |  8+
-|link:https://github.com/apache/commons-lang/blob/master/RELEASE-NOTES.txt[commons-lang3,window=_blank] 3.6 |  7+
-|link:https://github.com/apache/commons-lang/blob/master/RELEASE-NOTES.txt[commons-lang3,window=_blank] 3.5 |  6+
+|3.9 |  8+
+|3.6 |  7+
+|3.5 |  6+
 
-|link:https://github.com/apache/commons-collections/blob/master/RELEASE-NOTES.txt[commons-collections4,window=_blank] 4.3 |  8+
-|link:https://github.com/apache/commons-collections/blob/master/RELEASE-NOTES.txt[commons-collections4,window=_blank] 4.2 |  7+
-|link:https://github.com/apache/commons-collections/blob/master/RELEASE-NOTES.txt[commons-collections4,window=_blank] 4.1 |  6+
-|link:https://github.com/apache/commons-collections/blob/master/RELEASE-NOTES.txt[commons-collections4,window=_blank] 4.0 |  5+
-
-|link:http://commons.apache.org/proper/commons-io/[commons-io,window=_blank] 2.6 |  7+
-|link:http://commons.apache.org/proper/commons-io/[commons-io,window=_blank] 2.3 |  6+
-|link:http://commons.apache.org/proper/commons-io/[commons-io,window=_blank] 2.2 |  5+
 |===
+
+
+### link:https://github.com/apache/commons-collections/blob/master/RELEASE-NOTES.txt[commons-collections4,window=_blank]
+
+|===
+|version | Supported Java Versions
+
+|4.3 |  8+
+|4.2 |  7+
+|4.1 |  6+
+|4.0 |  5+
+
+|===
+
+
+### link:http://commons.apache.org/proper/commons-io/[commons-io,window=_blank]
+
+|===
+|version | Supported Java Versions
+|2.6 |  7+
+|2.3 |  6+
+|2.2 |  5+
+|===
+
+
+
