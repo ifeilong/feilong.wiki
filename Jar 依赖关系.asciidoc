@@ -9,9 +9,6 @@
 * org.slf4j:slf4j-api:jar:1.7.30
 * org.apache.commons:commons-lang3:jar:3.10
 * org.apache.commons:commons-collections4:jar:4.4
-* commons-beanutils:commons-beanutils:jar:1.9.4
-* commons-logging:commons-logging:jar:1.2
-* commons-collections:commons-collections:jar:3.2.2
 * commons-io:commons-io:jar:2.6
 
 
