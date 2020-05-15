@@ -24,6 +24,7 @@ hutool 和feilong 都是JAVA 届非常优秀的开源工具类库 , hutool https
 
 |===
 |对比项 | feilong| hutool
+
 |excel功能 | √ | √
 |FTP封装| √ | √ (Ftp)
 |SFTP封装| √ | √ (JschUtil)
@@ -44,6 +45,7 @@ hutool 和feilong 都是JAVA 届非常优秀的开源工具类库 , hutool https
 
 |===
 |对比项 | feilong| hutool
+
 |配置式组件 | √ | ×
 |feilong-context | √ | ×
 |===
@@ -52,6 +54,7 @@ hutool 和feilong 都是JAVA 届非常优秀的开源工具类库 , hutool https
 
 |===
 |对比项 | feilong| hutool
+
 |world功能 | × | √
 |全局定时任务| ×| √ (CronUtil)
 |DFA查找|  ×| √ 
