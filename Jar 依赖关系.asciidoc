@@ -7,17 +7,13 @@
 ## 默认依赖
 
 * org.slf4j:slf4j-api:jar:1.7.30
-* org.apache.commons:commons-lang3:jar:3.10
-* org.apache.commons:commons-collections4:jar:4.4
-* commons-io:commons-io:jar:2.6
-
 
 ## 可选依赖
 
 ### 使用 XML 功能 
 .com.feilong.xml.XmlUtil
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -30,7 +26,7 @@
 ### 使用 压缩解压缩 功能 
 .com.feilong.zip.CompressZipHandler , com.feilong.zip.CompressUnzipHandler
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -43,7 +39,7 @@
 ### 使用 加密解密 功能 
 .com.feilong.security.oneway.MD5Util com.feilong.security.oneway.SHA1Util com.feilong.security.symmetric.AesUtil 等
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -64,7 +60,7 @@
 ### 使用 velocity 模板 功能 
 .com.feilong.template.TemplateUtil
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -74,14 +70,14 @@
 </dependency>
 ```
 
-WARNING: 注意是依赖 velocity 2系列版本 , 和velocity 1系列不兼容
+WARNING: 注意是依赖 velocity 2 系列版本 , 和 1 系列不兼容
 
 
 ### 使用 POI excel 功能 
 
 .com.feilong.excel.ExcelReaderUtil  com.feilong.excel.ExcelWriteUtil
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <!-- poi HSSF is our port of the Microsoft Excel 97(-2007) file format (BIFF8) to pure Java. -->
@@ -114,7 +110,7 @@ WARNING: 注意是依赖 velocity 2系列版本 , 和velocity 1系列不兼容
 <dependency>
     <groupId>ognl</groupId>
     <artifactId>ognl</artifactId>
-    <version>2.7.3</version>
+    <version>3.2.14</version>
 </dependency>
 
 <dependency>
@@ -123,22 +119,14 @@ WARNING: 注意是依赖 velocity 2系列版本 , 和velocity 1系列不兼容
 	<version>3.2</version>
 </dependency>
 
-<!-- version 不限制-->
-<dependency>
-	<groupId>org.springframework</groupId>
-	<artifactId>spring-core</artifactId>
-	<version>4.3.27.RELEASE</version>
-</dependency>
 ```
 
 WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
-
-
 ### 使用 SFTP 功能 
 .com.feilong.net.filetransfer.sftp.SFTPFileTransfer
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -148,11 +136,10 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 </dependency>
 ```
 
-
 ### 使用 FTP 功能 
 .com.feilong.net.filetransfer.sftp.SFTPFileTransfer
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -162,11 +149,10 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 </dependency>
 ```
 
-
 ### 使用 email 功能 
 .com.feilong.net.mail.DefaultMailSender
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -174,13 +160,12 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
     <artifactId>javax.mail</artifactId>
     <version>1.6.2</version>
 </dependency>
-
 ```
 
 ### 使用 Jsoup 功能 
 .com.feilong.net.jsoup.JsoupUtil
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -193,7 +178,7 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 ### 使用 HTTP 功能 
 .com.feilong.net.http.HttpClientUtil
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <!--httpmime -->
@@ -220,7 +205,7 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
 .com.feilong.net.cxf.JaxWsDynamicClientUtil
 
-需要自行依赖
+需自行依赖
 
 ```XML
 <dependency>
@@ -262,7 +247,6 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
 ### spring xml customer tag
 
-
 ```XML
 <feilong:accessor-cookie id="cookieAccessor" name="aaa" httpOnly="true" maxAge="#{T(com.feilong.core.TimeInterval).SECONDS_PER_YEAR}" />
 ```
@@ -277,7 +261,6 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 ```
 
 ### 配置式组件
-
 
 ```XML
 <!-- spring-expression version 不限制 -->
