@@ -327,6 +327,77 @@ XML修改 :
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-vlookup.-%E5%90%8C%E6%AF%94-%E7%BB%93%E6%9E%9C.jpg[结果,500]
 
 
+### 级联属性
+
+feilong excel 还支持配置如 级联属性
+
+比如  
+
+```XML
+<cell position="H4" dataName="auditMember.name" />
+```
+
+假设销售数据需要显示每个月审计人员的姓名
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/%E5%AE%A1%E8%AE%A1.jpg[2019,500]
+
+JAVA 示例代码新增 
+
+```JAVA
+public class AuditMember{
+
+    private String name;
+
+	//setter getter
+
+}
+
+
+public class SalesData{
+	....
+    private AuditMember auditMember;
+
+	//setter getter
+
+```
+
+然后需要修改下 xml 即可
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<sheets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="exceltemplate-1.0.xsd">
+	<!-- 销售数据导出 -->
+	<sheet name="salesDataExport">
+
+		<block start="A4" end="H4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+			...
+			<cell position="H4" dataName="auditMember.name" />
+		</block>
+	</sheet>
+
+</sheets>
+
+```
+
+**构造测试数据**
+
+
+```JAVA
+protected List<SalesData> buildList(){
+	List<SalesData> list = newArrayList();
+
+	for (int i = 1; i <= buildMonth(); ++i){
+		AuditMember auditMember = new AuditMember(i % 2 == 0 ? "张飞" : "关羽");
+		list.add(new SalesData(2020, i, toBigDecimal(i * 533033.88), auditMember));
+	}
+	return list;
+}
+```
+
+**结果如下:**
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/%E5%AE%A1%E8%AE%A1-%E7%BB%93%E6%9E%9C.jpg[结果,500]
+
 ## 垂直循环
 
 水平循环很方便可以实现, 那么能否实现垂直循环,这种效果:
