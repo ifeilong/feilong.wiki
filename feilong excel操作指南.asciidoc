@@ -184,5 +184,12 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result.jpg[sales-
 ----    
 
 
+## 简单原理
+
+会基于你设定的模板文件来生产poi Workbook , 并在在循环生成每行数据的时候,会动态copy 第一行的样式和高度,甚至于你设定的表格条件格式颜色规则等,
+
+你只需要准备数据,excel 模板,以及数据和excel 对应关系(xml) 即可, 就可以轻松生成excel文件
+
+就是这么简单高效
 
 
