@@ -2,7 +2,11 @@
 :toc: right
 :numbered:
 
-excel操作(导入/导出) 可谓是当今项目必备功能 ,跟我来见证feilong excel 的精妙简洁之处吧
+excel操作(导入/导出) 可谓是当今项目必备功能,大家可能都是基于网上攻略来自己生成excel文件,需要从头了解POI的 Workbook, Sheet, Row,Cell 等等各种类的API , 开发周期少则半天,多则2天不等
+
+feilong的愿景就是,让JAVA开发更简便 ,feilong excel 只需要简单的配置,快则10分钟就可以完成一个excel 的生成
+
+跟我来见证feilong excel 的精妙简洁之处吧
 
 ## 依赖
 
@@ -16,9 +20,9 @@ excel操作(导入/导出) 可谓是当今项目必备功能 ,跟我来见证fei
 </dependency>
 ```
 
-其次,在使用feilong excel 之前, 需要先maven 依赖下面jar 包
+其次,在使用feilong excel之前, 需要依赖下面jar 包
 
-WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
+WARNING: 注意是依赖 poi 4 系列版本, 和 poi3 系列不兼容
 
 ```XML
 <!-- poi HSSF is our port of the Microsoft Excel 97(-2007) file format (BIFF8) to pure Java. -->
@@ -62,7 +66,7 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
 ```
 
-其中 poi 是目前业界最流行的 excel 解析jar , commons-digester3和ognl 是feilong excel 用来配置化解析excel文件所需要的jar
+其中 `poi` 是目前业界最流行的 excel 解析jar , `commons-digester3` 和`ognl` 是 feilong excel 用来配置化解析excel文件所需要的jar
 
 准备工作做好了之后, 下面开始上"才艺"
 
@@ -74,7 +78,6 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 BOSS : 小王, 帮我导出今年每个月的销售数据, 今天下班前要
 小王 : 好的,老板
 -----
-
 
 假设数据库有以下list 数据,需要生成excel 文件
 
@@ -139,6 +142,23 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.j
 
 可以看出上面excel 模板是从 `A4` 开始循环, 所以此处定义的block start 从 `A4` 开始, `I4` 结束,然后 循环类是 `com.feilong.excel.销售数据.SalesData` , 然后定义每个cell 和 SalesData 属性的对应关系即可
 
+简单说明下此处 xml 参数含义:
+
+|===
+|说明项 |含义
+
+|name="salesDataExport"
+|给sheet命名
+|loop="true"
+|是否循环,默认false, true表示循环
+|loopClass="com.feilong.excel.销售数据.SalesData"
+|循环用到的类的名字
+|start="A4" end="I4"
+|单元格 开始单元格是 A4 ,结束是I4,用来划分一个区间
+|position="A4" dataName="year"
+|第一列的第四个单元格 取 SalesData 的year 属性值
+
+|===
 
 ### 第3步 调用
 
@@ -186,7 +206,7 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result.jpg[sales-
 
 ## 简单原理
 
-会基于你设定的模板文件来生产poi Workbook, 并在循环生成每行数据的时候,会动态copy 第一行的样式和高度,甚至于你设定的表格条件格式颜色规则等来填充数据,
+feilong excel 会基于你设的excel模板文件来生产poi Workbook, 并在循环生成每行数据的时候,会动态copy 第一行的样式和高度,甚至于你设定的表格条件格式颜色规则等来填充数据,
 
 因此你只需要准备数据,excel 模板,以及数据和excel 对应关系(xml) 即可, 就可以轻松生成excel文件
 
