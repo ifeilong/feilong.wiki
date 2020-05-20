@@ -114,7 +114,7 @@ export-template-sales.xlsx
 [#img-simple-excel-template]
 .简单excel模板
 [link=https://ifeilong.oss-cn-beijing.aliyuncs.com/export-template-sales.xlsx]
-image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.jpg[simple-excel-template,500,300]
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.jpg[simple-excel-template,500]
 
 你可以 link:https://ifeilong.oss-cn-beijing.aliyuncs.com/export-template-sales.xlsx[点击下载模板] 
 
@@ -165,7 +165,7 @@ ExcelWriteUtil.write(excelTemplateLocation, configurations, sheetNames, beans, o
 [#img-sales-data-result]
 .数据报表
 
-image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result.jpg[sales-data-result,500,300]
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result.jpg[sales-data-result,500]
 
 
 **结果日志情况**
