@@ -71,10 +71,10 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 ### 第一步 准备一个 excel 模板
 
 [#img-simple-excel-template]
-.you can click download simple-excel-template
-[link=excel/template-product-list.xls]
-image::excel/simple-excel-template.jpg[simple-excel-template,500,300]
+.简单excel模板
+[link=https://ifeilong.oss-cn-beijing.aliyuncs.com/template-product-list.xls]
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template.jpg[simple-excel-template,500,300]
 
-你可以 link:excel/template-product-list.xls[点击下载模板] 
+你可以 link:https://ifeilong.oss-cn-beijing.aliyuncs.com/template-product-list.xls[点击下载模板] 
 
 
