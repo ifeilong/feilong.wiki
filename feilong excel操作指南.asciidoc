@@ -206,7 +206,7 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result.jpg[sales-
 
 ## 简单原理
 
-feilong excel 会基于你设的excel模板文件来生产poi Workbook, 并在循环生成每行数据的时候,会动态copy 第一行的样式和高度,甚至于你设定的表格条件格式颜色规则等来填充数据,
+feilong excel 会基于你设的excel模板文件来生产poi Workbook, 并在循环生成每行数据的时候,会动态copy 第一行的样式和高度,甚至于你设定的表格条件格式颜色规则等来填充数据, 也会保留你既定的 筛选以及冻结功能
 
 因此你只需要准备数据,excel 模板,以及数据和excel 对应关系(xml) 即可, 就可以轻松生成excel文件
 
@@ -266,10 +266,11 @@ feilong excel 还支持配置如 `VLOOKUP` 类的函数
 
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/vlookup.jpg[2019,500]
 
-现在需要在 2020年数据中, vlookup 2019年的销售数据,第一个sheet修改如下
+现在需要在 2020年数据中, vlookup 2019年的销售数据
+
+第一个sheet修改如下:
 
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/vlookup1.jpg[2020 vlookup,500]
-
 
 此时你只需要修改下 xml 即可
 
@@ -289,12 +290,154 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/vlookup1.jpg[2020 vlookup,50
 
 ```
 
-
 **结果如下:**
 
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-vlookup.jpg[结果,500]
 
+你还可以增加 2020年 和2019年的 增长额 和 同比增长数据
 
+Excel模板如下:
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-vlookup.-%E5%90%8C%E6%AF%94.jpg[同比,500]
+
+
+
+XML修改 :
+
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<sheets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="exceltemplate-1.0.xsd">
+	<!-- 销售数据导出 -->
+	<sheet name="salesDataExport">
+
+		<block start="A4" end="G4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+			...
+			<cell position="F4" dataName="=C4-E4" />
+			<cell position="G4" dataName="=F4/E4" />
+		</block>
+	</sheet>
+
+</sheets>
+```
+
+
+**结果如下:**
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-vlookup.-%E5%90%8C%E6%AF%94-%E7%BB%93%E6%9E%9C.jpg[结果,500]
+
+
+## 垂直循环
+
+水平循环很方便可以实现, 那么能否实现垂直循环,这种效果:
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/%E5%9E%82%E7%9B%B4%E5%BE%AA%E7%8E%AF.jpg[垂直循环],500]
+
+安排 ,依然3步曲 : 准备excel模板--> 准备xml --->套数据执行
+
+
+### 第1步 excel 模板
+
+模板参见上图即可
+
+
+
+### 第2步 excel xml
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<sheets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="exceltemplate-1.0.xsd">
+	
+	<!--**************** 销售报表******************** -->
+	<sheet name="exportDailySalesReport">
+		<!--****日期********* -->
+		<block start="A1" end="B1" loop="true" dataName="dateList">
+			<childblock start="B1" dataName="childList">
+				<cell position="B1" dataName="value" />
+			</childblock>
+		</block>
+
+		<!--****订单********* -->
+		<block start="A2" end="B2" loop="true" dataName="soCountList">
+			<childblock start="B2" dataName="childList">
+				<cell position="B2" dataName="value" />
+			</childblock>
+		</block>
+
+		<!--****销售********* -->
+		<block start="A3" end="B3" loop="true" dataName="soSellPriceList">
+			<childblock start="B3" dataName="childList">
+				<cell position="B3" dataName="value" />
+			</childblock>
+		</block>
+
+
+		<!--****退货金额********* -->
+		<block start="A4" end="B4" loop="true" dataName="soReturnPriceList">
+			<childblock start="B4" dataName="childList">
+				<cell position="B4" dataName="value" />
+			</childblock>
+		</block>
+
+		<!--****非COD下单********* -->
+		<block start="A5" end="B5" loop="true" dataName="soNotCodPriceList">
+			<childblock start="B5" dataName="childList">
+				<cell position="B5" dataName="value" />
+			</childblock>
+		</block>
+
+		<!--****COD下单********* -->
+		<block start="A6" end="B6" loop="true" dataName="soCodPriceList">
+			<childblock start="B6" dataName="childList">
+				<cell position="B6" dataName="value" />
+			</childblock>
+		</block>
+
+		<!--****退货率********* -->
+		<block start="A7" end="B7" loop="true" dataName="returnRateList">
+			<childblock start="B7" dataName="childList">
+				<cell position="B7" dataName="value" />
+			</childblock>
+		</block>
+
+		<!--****会员注册********* -->
+		<block start="A8" end="B8" loop="true" dataName="memberCountList">
+			<childblock start="B8" dataName="childList">
+				<cell position="B8" dataName="value" />
+			</childblock>
+		</block>
+
+		<!--****日期-会员累计总数********* -->
+		<block start="A9" end="B9" loop="true" dataName="memberAllCountList">
+			<childblock start="B9" dataName="childList">
+				<cell position="B9" dataName="value" />
+			</childblock>
+		</block>
+	</sheet>
+
+</sheets>
+
+
+```
+
+
+### 第3步 数据执行
+
+
+//TODO
+
+
+
+## 简单对象 
+
+
+
+## 对象及循环融合式
+
+
+
+
+## 多sheet式
 
 
 
