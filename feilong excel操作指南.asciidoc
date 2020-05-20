@@ -130,7 +130,7 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.j
 	<!-- 销售数据导出 -->
 	<sheet name="salesDataExport">
 
-		<block start="A4" end="I4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+		<block start="A4" end="C4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
 			<cell position="A4" dataName="year" />
 			<cell position="B4" dataName="month" />
 			<cell position="C4" dataName="total" />
@@ -140,7 +140,7 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.j
 </sheets>
 ```
 
-可以看出上面excel 模板是从 `A4` 开始循环, 所以此处定义的block start 从 `A4` 开始, `I4` 结束,然后 循环类是 `com.feilong.excel.销售数据.SalesData` , 然后定义每个cell 和 SalesData 属性的对应关系即可
+可以看出上面excel 模板是从 `A4` 开始循环, 所以此处定义的block start 从 `A4` 开始, `C4` 结束,然后 循环类是 `com.feilong.excel.销售数据.SalesData` , 然后定义每个cell 和 SalesData 属性的对应关系即可
 
 简单说明下此处 xml 参数含义:
 
@@ -153,8 +153,8 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.j
 |是否循环,默认false, true表示循环
 |loopClass="com.feilong.excel.销售数据.SalesData"
 |循环用到的类的名字
-|start="A4" end="I4"
-|单元格 开始单元格是 A4 ,结束是I4,用来划分一个区间
+|start="A4" end="C4"
+|单元格 开始单元格是 A4 ,结束是C4,用来划分一个区间
 |position="A4" dataName="year"
 |第一列的第四个单元格 取 SalesData 的year 属性值
 
@@ -216,6 +216,55 @@ feilong excel 会基于你设的excel模板文件来生产poi Workbook, 并在�
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/excel%E7%94%9F%E6%88%90%E7%A4%BA%E6%84%8F%E5%9B%BE.png[示意图,500]
 
 就是这么简单高效
+
+## 特殊用法
+
+### 公式
+
+----
+BOSS: 小王,做的不错, 只不过我想在excel 最后一列新增 税这一列, 简单公式是 总金额*0.2
+小王: 好的,老板
+----
+
+对于这种需求,我们不需要修改JAVA 代码, 只需要修改下 excel模板和 xml 即可
+
+
+[#公式]
+.公式
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop-%E7%A8%8E.jpg[税,500]
+
+
+xml 修改
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<sheets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="exceltemplate-1.0.xsd">
+	<!-- 销售数据导出 -->
+	<sheet name="salesDataExport">
+
+		<block start="A4" end="D4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+			...
+			<cell position="D4" dataName="=C4*0.2" />
+		</block>
+	</sheet>
+
+</sheets>
+
+```
+
+结果如下
+
+[#结果]
+.结果
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-%E7%A8%8E.jpg[税结果,500]
+
+
+
+
+
+
+
+
 
 
 
