@@ -258,10 +258,41 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop-%
 .结果
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-%E7%A8%8E.jpg[税结果,500]
 
+### 函数 (如VLOOKUP)
+
+feilong excel 还支持配置如 `VLOOKUP` 类的函数
+
+假设销售数据模板还有第二个 sheet ,是2019年的销售数据
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/vlookup.jpg[2019,500]
+
+现在需要在 2020年数据中, vlookup 2019年的销售数据,第一个sheet修改如下
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/vlookup1.jpg[2020 vlookup,500]
 
 
+此时你只需要修改下 xml 即可
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<sheets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="exceltemplate-1.0.xsd">
+	<!-- 销售数据导出 -->
+	<sheet name="salesDataExport">
+
+		<block start="A4" end="E4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+			....
+			<cell position="E4" dataName="=VLOOKUP(B4,'2019'!B3:D15,2,FALSE)" />
+		</block>
+	</sheet>
+
+</sheets>
+
+```
 
 
+**结果如下:**
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-vlookup.jpg[结果,500]
 
 
 
