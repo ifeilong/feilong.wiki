@@ -68,7 +68,30 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
 ## 创建excel - 简单list
 
-### 第一步 准备一个 excel 模板
+### 背景
+
+假设有这么一个list ,需要生成excel 文件
+
+```JAVA
+private List<ItemUpdatePriceCommand> buildList(){
+    List<ItemUpdatePriceCommand> list = newArrayList();
+
+    for (int i = 0; i < 1; ++i){
+        ItemUpdatePriceCommand itemUpdatePriceCommand = new ItemUpdatePriceCommand();
+        itemUpdatePriceCommand.setCode(i + "");
+        itemUpdatePriceCommand.setItemId((long) i);
+        itemUpdatePriceCommand.setItemListPrice(toBigDecimal(2000));
+        itemUpdatePriceCommand.setItemSalePrice(toBigDecimal(20));
+        itemUpdatePriceCommand.setStyle("810966G0033");
+        itemUpdatePriceCommand.setSubTitle("哈哈哈");
+        itemUpdatePriceCommand.setTitle("啦啦啦啦");
+        list.add(itemUpdatePriceCommand);
+    }
+    return list;
+}
+```
+
+### 第1步 准备一个 excel 文件模板
 
 [#img-simple-excel-template]
 .简单excel模板
@@ -76,5 +99,54 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template.jpg[simple-excel-template,500,300]
 
 你可以 link:https://ifeilong.oss-cn-beijing.aliyuncs.com/template-product-list.xls[点击下载模板] 
+
+
+### 第2步 准备一个对应的excel xml
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<sheets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="exceltemplate-1.0.xsd">
+
+	<sheet name="productListSheet">
+
+		<block start="A3" end="G3" dataName="productList" loop="true" loopClass="com.feilong.excel.itemupdateprice.ItemUpdatePriceCommand">
+			<cell position="A3" dataName="itemId" />
+			<cell position="B3" dataName="code" />
+			<cell position="C3" dataName="style" />
+			<cell position="D3" dataName="title" />
+			<cell position="E3" dataName="subTitle" />
+			<cell position="F3" dataName="itemListPrice" />
+			<cell position="G3" dataName="itemSalePrice" />
+		</block>
+	</sheet>
+</sheets>
+```
+
+可以看出上面excel 模板是从 A3 开始循环, 所以此处定义的block start 从A3开始, G3 结束,然后 循环类是  `com.feilong.excel.itemupdateprice.ItemUpdatePriceCommand` , 然后定义每个cell 和ItemUpdatePriceCommand 属性的对应关系即可
+
+
+### 第3步 调用
+
+```JAVA
+String excelTemplateLocation = "classpath:excel/ItemUpdatePrice/template-product-list.xls";
+String configurations = "excel/ItemUpdatePrice/feilong-sheets-productList.xml";
+
+String sheetName = "productListSheet";
+
+String dataName = "productList";
+Map<String, Object> beans = toMap(dataName, (Object) list);
+
+String outputFileName = Slf4jUtil.format(
+        SystemUtils.USER_HOME + "/feilong/excel/{}{}.{}",
+        sheetNames,
+        nowTimestamp(),
+        ".xls");
+
+ExcelWriteUtil.write(excelTemplateLocation, configurations, sheetNames, beans, outputFileName);
+```
+
+结果
+
+
 
 
