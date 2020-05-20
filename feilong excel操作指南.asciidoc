@@ -70,35 +70,53 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 
 ### 背景
 
-假设有这么一个list ,需要生成excel 文件
+-----
+BOSS : 小王, 帮我导出今年每个月的销售数据, 今天下班前要
+小王 : 好的,老板
+-----
+
+
+假设数据库有以下list 数据,需要生成excel 文件
 
 ```JAVA
-private List<ItemUpdatePriceCommand> buildList(){
-    List<ItemUpdatePriceCommand> list = newArrayList();
+private List<SalesData> buildList(){
+    List<SalesData> list = newArrayList();
 
-    for (int i = 0; i < 1; ++i){
-        ItemUpdatePriceCommand itemUpdatePriceCommand = new ItemUpdatePriceCommand();
-        itemUpdatePriceCommand.setCode(i + "");
-        itemUpdatePriceCommand.setItemId((long) i);
-        itemUpdatePriceCommand.setItemListPrice(toBigDecimal(2000));
-        itemUpdatePriceCommand.setItemSalePrice(toBigDecimal(20));
-        itemUpdatePriceCommand.setStyle("810966G0033");
-        itemUpdatePriceCommand.setSubTitle("哈哈哈");
-        itemUpdatePriceCommand.setTitle("啦啦啦啦");
-        list.add(itemUpdatePriceCommand);
+    for (int i = 1; i <= 12; ++i){
+        list.add(new SalesData(2020, i, toBigDecimal(i * 533033.88)));
     }
     return list;
 }
 ```
 
+SalesData 对象数据情况
+
+```JAVA
+public class SalesData{
+
+    /** 年份 *. */
+    private int        year;
+
+    /** 月份 *. */
+    private int        month;
+
+    /** 总金额. */
+    private BigDecimal total;
+
+    //省略 setter getter
+}
+```
+
 ### 第1步 准备一个 excel 文件模板
+
+export-template-sales.xlsx
 
 [#img-simple-excel-template]
 .简单excel模板
-[link=https://ifeilong.oss-cn-beijing.aliyuncs.com/template-product-list.xls]
-image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template.jpg[simple-excel-template,500,300]
+[link=https://ifeilong.oss-cn-beijing.aliyuncs.com/export-template-sales.xlsx]
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.jpg[simple-excel-template,500,300]
 
-你可以 link:https://ifeilong.oss-cn-beijing.aliyuncs.com/template-product-list.xls[点击下载模板] 
+你可以 link:https://ifeilong.oss-cn-beijing.aliyuncs.com/export-template-sales.xlsx[点击下载模板] 
 
 
 ### 第2步 准备一个对应的excel xml
@@ -106,34 +124,31 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template.jpg[si
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <sheets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="exceltemplate-1.0.xsd">
+	<!-- 销售数据导出 -->
+	<sheet name="salesDataExport">
 
-	<sheet name="productListSheet">
-
-		<block start="A3" end="G3" dataName="productList" loop="true" loopClass="com.feilong.excel.itemupdateprice.ItemUpdatePriceCommand">
-			<cell position="A3" dataName="itemId" />
-			<cell position="B3" dataName="code" />
-			<cell position="C3" dataName="style" />
-			<cell position="D3" dataName="title" />
-			<cell position="E3" dataName="subTitle" />
-			<cell position="F3" dataName="itemListPrice" />
-			<cell position="G3" dataName="itemSalePrice" />
+		<block start="A4" end="I4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+			<cell position="A4" dataName="year" />
+			<cell position="B4" dataName="month" />
+			<cell position="C4" dataName="total" />
 		</block>
 	</sheet>
+
 </sheets>
 ```
 
-可以看出上面excel 模板是从 A3 开始循环, 所以此处定义的block start 从A3开始, G3 结束,然后 循环类是  `com.feilong.excel.itemupdateprice.ItemUpdatePriceCommand` , 然后定义每个cell 和ItemUpdatePriceCommand 属性的对应关系即可
+可以看出上面excel 模板是从 `A4` 开始循环, 所以此处定义的block start 从 `A4` 开始, `I4` 结束,然后 循环类是 `com.feilong.excel.销售数据.SalesData` , 然后定义每个cell 和 SalesData 属性的对应关系即可
 
 
 ### 第3步 调用
 
 ```JAVA
-String excelTemplateLocation = "classpath:excel/ItemUpdatePrice/template-product-list.xls";
-String configurations = "excel/ItemUpdatePrice/feilong-sheets-productList.xml";
+String excelTemplateLocation = "classpath:excel/销售数据/export-template-sales.xlsx";
+String configurations = "excel/销售数据/feilong-sheets-salesData.xml";
 
-String sheetName = "productListSheet";
+String sheetName = "salesDataExport";
 
-String dataName = "productList";
+String dataName = "salesDataList";
 Map<String, Object> beans = toMap(dataName, (Object) list);
 
 String outputFileName = Slf4jUtil.format(
@@ -145,7 +160,28 @@ String outputFileName = Slf4jUtil.format(
 ExcelWriteUtil.write(excelTemplateLocation, configurations, sheetNames, beans, outputFileName);
 ```
 
-结果
+**结果文件:**
+
+[#img-sales-data-result]
+.数据报表
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result.jpg[sales-data-result,500,300]
+
+
+**结果日志情况**
+
+----
+17:58:12 DEBUG (FormulaEvaluatorUtil.java:76) [reCalculate()] reCalculate workbook use time: [17毫秒]
+17:58:12 INFO  (WorkbookUtil.java:104) [write()] write workbook to outputStream use time: [138毫秒]
+17:58:12 DEBUG (ExcelWriteUtil.java:265) [write()] write excel [SUCCESS],params info:[    {
+        "excelTemplateLocationInputStream class": "java.io.BufferedInputStream",
+        "xmlSheetConfigurations": "excel/销售数据/feilong-sheets-salesData.xml",
+        "sheetNames": ["salesDataExport"],
+        "outputFileOutputStream class": "java.io.FileOutputStream",
+        "data info": {"salesDataList size": 12},
+        "useTime": "2秒96毫秒"
+    }]
+----    
 
 
 
