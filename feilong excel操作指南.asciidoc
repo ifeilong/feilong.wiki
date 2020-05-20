@@ -228,13 +228,13 @@ BOSS: 小王,做的不错, 只不过我想在excel 最后一列新增 税这一�
 
 对于这种需求,我们不需要修改JAVA 代码, 只需要修改下 excel模板和 xml 即可
 
+excel 模板新增一列
 
 [#公式]
 .公式
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop-%E7%A8%8E.jpg[税,500]
 
-
-xml 修改
+然后 xml 进行修改, 支持 = 公式表达式, 如 "=C4*0.2"
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -252,11 +252,25 @@ xml 修改
 
 ```
 
-结果如下
+**结果如下:**
 
 [#结果]
 .结果
 image::https://ifeilong.oss-cn-beijing.aliyuncs.com/sales-data-result-%E7%A8%8E.jpg[税结果,500]
+
+
+
+
+
+
+
+
+
+
+
+
+
+--未完待续
 
 
 
