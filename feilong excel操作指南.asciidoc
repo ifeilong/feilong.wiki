@@ -130,7 +130,7 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.j
 	<!-- 销售数据导出 -->
 	<sheet name="salesDataExport">
 
-		<block start="A4" end="C4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+		<block start="A4" end="C4" dataName="salesDataList" loop="true">
 			<cell position="A4" dataName="year" />
 			<cell position="B4" dataName="month" />
 			<cell position="C4" dataName="total" />
@@ -151,8 +151,6 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop.j
 |给sheet命名
 |loop="true"
 |是否循环,默认false, true表示循环
-|loopClass="com.feilong.excel.销售数据.SalesData"
-|循环用到的类的名字
 |start="A4" end="C4"
 |单元格 开始单元格是 A4 ,结束是C4,用来划分一个区间
 |position="A4" dataName="year"
@@ -242,7 +240,7 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/simple-excel-template-loop-%
 	<!-- 销售数据导出 -->
 	<sheet name="salesDataExport">
 
-		<block start="A4" end="D4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+		<block start="A4" end="D4" dataName="salesDataList" loop="true">
 			...
 			<cell position="D4" dataName="=C4*0.2" />
 		</block>
@@ -280,7 +278,7 @@ image::https://ifeilong.oss-cn-beijing.aliyuncs.com/vlookup1.jpg[2020 vlookup,50
 	<!-- 销售数据导出 -->
 	<sheet name="salesDataExport">
 
-		<block start="A4" end="E4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+		<block start="A4" end="E4" dataName="salesDataList" loop="true">
 			....
 			<cell position="E4" dataName="=VLOOKUP(B4,'2019'!B3:D15,2,FALSE)" />
 		</block>
@@ -311,7 +309,7 @@ XML修改 :
 	<!-- 销售数据导出 -->
 	<sheet name="salesDataExport">
 
-		<block start="A4" end="G4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+		<block start="A4" end="G4" dataName="salesDataList" loop="true">
 			...
 			<cell position="F4" dataName="=C4-E4" />
 			<cell position="G4" dataName="=F4/E4" />
@@ -369,7 +367,7 @@ public class SalesData{
 	<!-- 销售数据导出 -->
 	<sheet name="salesDataExport">
 
-		<block start="A4" end="H4" dataName="salesDataList" loop="true" loopClass="com.feilong.excel.销售数据.SalesData">
+		<block start="A4" end="H4" dataName="salesDataList" loop="true">
 			...
 			<cell position="H4" dataName="auditMember.name" />
 		</block>
