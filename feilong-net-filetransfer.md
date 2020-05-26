@@ -55,7 +55,7 @@ Welcome to feilong-net-filetransfer
 ```XML
 <dependency>
     <groupId>com.github.ifeilong</groupId>
-    <artifactId>feilong-util-all</artifactId>
+    <artifactId>feilong</artifactId>
     <version>3.0.0</version>
 </dependency>
 ```

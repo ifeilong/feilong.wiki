@@ -32,6 +32,7 @@ feilong module说明
 |feilong-office-excel | excel操作,xml配置式来生成和读取excel文件
 |feilong-office-zip | 压缩解压缩操作
 |feilong-component  | 组件式操作,含配置式即可获取数据-->转成excel-->打成zip压缩包-->发送邮件
-|feilong-util-all | 一体化total jar包,包含上述所有功能
+|feilong | 一体化total jar包,包含上述所有功能
+|feilong-with-optional | 一体化total jar包,包含上述所有功能,且包含所有optional jar依赖
 
 |===

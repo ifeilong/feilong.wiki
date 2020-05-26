@@ -15,7 +15,7 @@ feilong的愿景就是,让JAVA开发更简便 ,feilong excel 只需要简单的�
 ```XML
 <dependency>
     <groupId>com.github.ifeilong</groupId>
-    <artifactId>feilong-util-all</artifactId>
+    <artifactId>feilong</artifactId>
     <version>3.0.0</version>
 </dependency>
 ```
