@@ -1,7 +1,7 @@
 Welcome to feilong-net-filetransfer
 ======
 
-`文件传输工具包,支持ftp,sftp传输文件`
+`文件传输工具库,支持ftp,sftp传输文件`
 
 [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
 [![jar size 19K](https://img.shields.io/badge/size-19K-green.svg "size 19K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/tools/feilong-net-filetransfer/1.10.1)
@@ -74,15 +74,6 @@ Welcome to feilong-net-filetransfer
 
 使用 FTP 功能 .com.feilong.net.filetransfer.sftp.SFTPFileTransfer
 
-需自行依赖
-
-```XML
-<dependency>
-    <groupId>commons-net</groupId>
-    <artifactId>commons-net</artifactId>
-    <version>3.6</version>
-</dependency>
-```
 
 # 4.`SFTP` 使用篇
 

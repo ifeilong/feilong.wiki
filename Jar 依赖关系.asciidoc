@@ -42,11 +42,6 @@
 需自行依赖
 
 ```XML
-<dependency>
-    <groupId>commons-codec</groupId>
-    <artifactId>commons-codec</artifactId>
-    <version>1.12</version>
-</dependency>
 
 <!-- for com.feilong.security.oneway.Sm3Util -->
 <dependency>
@@ -136,19 +131,6 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 </dependency>
 ```
 
-### 使用 FTP 功能 
-.com.feilong.net.filetransfer.sftp.SFTPFileTransfer
-
-需自行依赖
-
-```XML
-<dependency>
-    <groupId>commons-net</groupId>
-    <artifactId>commons-net</artifactId>
-    <version>3.6</version>
-</dependency>
-```
-
 ### 使用 email 功能 
 .com.feilong.net.mail.DefaultMailSender
 
@@ -193,11 +175,6 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
     <groupId>org.apache.httpcomponents</groupId>
     <artifactId>httpclient</artifactId>
     <version>4.5.12</version>
-</dependency>
-<dependency>
-    <groupId>commons-net</groupId>
-    <artifactId>commons-net</artifactId>
-    <version>3.6</version>
 </dependency>
 ```
 
