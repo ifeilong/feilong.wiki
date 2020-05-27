@@ -233,7 +233,7 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 <dependency>
 	<groupId>org.springframework</groupId>
 	<artifactId>spring-beans</artifactId>
-	<version>4.3.27.RELEASE</version>
+	<version>5.2.6.RELEASE</version>
 </dependency>
 ```
 
@@ -244,6 +244,6 @@ WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
 <dependency>
 	<groupId>org.springframework</groupId>
 	<artifactId>spring-expression</artifactId>
-	<version>4.3.27.RELEASE</version>
+	<version>5.2.6.RELEASE</version>
 </dependency>
 ```
