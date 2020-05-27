@@ -17,7 +17,7 @@
 <dependency>
     <groupId>com.github.ifeilong</groupId>
     <artifactId>feilong</artifactId>
-    <version>3.0.0</version>
+    <version>3.0.2</version>
 </dependency>
 ```
 
