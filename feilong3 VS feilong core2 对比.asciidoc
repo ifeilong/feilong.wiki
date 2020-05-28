@@ -1,0 +1,70 @@
+= feilong3 VS feilong core2 对比
+:toc: right
+:numbered:
+
+feilong 是JAVA 届非常优秀的开源工具类库
+
+##  对比
+
+|===
+|对比项 | feilong3| feilong core2
+
+|发布仓库| maven中央仓库 | github私有仓库
+|JDK | 8 | 7
+|默认依赖| `slf4j` | `slf4j`
+`commons-lang3`
+`commons-collenction4`
+`commons-beanutils`
+|兼容| 兼容feilong core2 
+(除 `DateExtensionUtil` 并入到 `DateUtil` ) | -
+|功能| 功能更多 
+包含 feilong core所有功能,
+还支持 `xml`,`json`,`ftp`,`sftp`,`email`,`加密解密`,`压缩解压缩`,`模板`,`webservlet(cookie,request,response)`, `IO`,`http`,`excel`,`CVS`,`组件`,`自定义标签`,压缩解压缩 等等功能 | -
+|===
+
+
+## 引用
+
+### feilong 3
+
+feilong3 已经发布到了中央仓库, 可以直接依赖引用
+
+```XML
+<dependency>
+	<groupId>com.github.ifeilong</groupId>
+	<artifactId>feilong</artifactId>
+	<version>3.0.2</version>
+</dependency>
+```
+
+### feilong core 2
+
+feilong core 还在github 私服
+
+```XML
+<project>
+    ....
+    <properties>
+        <version.feilong-platform>2.1.0</version.feilong-platform>
+        ....
+    </properties>
+    ....
+    <repositories>
+        <repository>
+            <id>feilong-repository</id>
+            <url>https://raw.github.com/venusdrogon/feilong-platform/repository</url>
+        </repository>
+    </repositories>
+    ....
+    <dependencies>
+        ....
+        <dependency>
+            <groupId>com.feilong.platform</groupId>
+            <artifactId>feilong-core</artifactId>
+            <version>${version.feilong-platform}</version>
+        </dependency>
+        ....
+    </dependencies>
+    ....
+</project>
+```
