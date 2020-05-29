@@ -52,18 +52,6 @@ WARNING: 注意是依赖 poi 4 系列版本, 和 poi3 系列不兼容
     <version>1.4</version>
 </dependency>
 
-<dependency>
-	<groupId>ognl</groupId>
-	<artifactId>ognl</artifactId>
-	<version>3.2.14</version>
-</dependency>
-
-<dependency>
-	<groupId>org.apache.commons</groupId>
-	<artifactId>commons-digester3</artifactId>
-	<version>3.2</version>
-</dependency>
-
 ```
 
 其中 `poi` 是目前业界最流行的 excel 解析jar , `commons-digester3` 和`ognl` 是 feilong excel 用来配置化解析excel文件所需要的jar

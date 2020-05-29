@@ -102,18 +102,6 @@ WARNING: 注意是依赖 velocity 2 系列版本 , 和 1 系列不兼容
     <version>1.4</version>
 </dependency>
 
-<dependency>
-    <groupId>ognl</groupId>
-    <artifactId>ognl</artifactId>
-    <version>3.2.14</version>
-</dependency>
-
-<dependency>
-	<groupId>org.apache.commons</groupId>
-	<artifactId>commons-digester3</artifactId>
-	<version>3.2</version>
-</dependency>
-
 ```
 
 WARNING: 注意是依赖 poi 4 系列版本, 和POI3 不兼容
