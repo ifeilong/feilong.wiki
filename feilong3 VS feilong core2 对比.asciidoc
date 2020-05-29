@@ -11,15 +11,25 @@ feilong 是JAVA 届非常优秀的开源工具类库
 
 |发布仓库| maven中央仓库 | github私有仓库
 |JDK | 8 | 7
-|默认依赖| `slf4j` | `slf4j`
+|默认依赖| `slf4j` |
+`slf4j`
+
 `commons-lang3`
+
 `commons-collenction4`
+
 `commons-beanutils`
 |兼容| 兼容feilong core2 
+
 (除 `DateExtensionUtil` 并入到 `DateUtil` ) | -
 |功能| 功能更多 
 包含 feilong core所有功能,
-还支持 `xml`,`json`,`ftp`,`sftp`,`email`,`加密解密`,`压缩解压缩`,`模板`,`webservlet(cookie,request,response)`, `IO`,`http`,`excel`,`CVS`,`组件`,`自定义标签`,压缩解压缩 等等功能 | -
+
+还支持 `xml`,`json`,`ftp`,`sftp`,`email`,`加密解密`,`压缩解压缩`,`模板`,
+
+`webservlet(cookie,request,response)`, `IO`,`http`,
+
+`excel`,`CVS`,`组件`,`自定义标签` 等等功能 | -
 |源码地址| https://github.com/ifeilong/feilong | https://github.com/ifeilong/feilong-core
 |===
 
