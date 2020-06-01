@@ -10,32 +10,6 @@
 
 ## 可选依赖
 
-### 使用 XML 功能 
-.com.feilong.xml.XmlUtil
-
-需自行依赖
-
-```XML
-<dependency>
-    <groupId>com.thoughtworks.xstream</groupId>
-    <artifactId>xstream</artifactId>
-    <version>1.4.12</version>
-</dependency>
-```
-
-### 使用 压缩解压缩 功能 
-.com.feilong.zip.CompressZipHandler , com.feilong.zip.CompressUnzipHandler
-
-需自行依赖
-
-```XML
-<dependency>
-    <groupId>org.apache.commons</groupId>
-    <artifactId>commons-compress</artifactId>
-    <version>1.20</version>
-</dependency>
-```
-
 ### 使用 加密解密 功能 
 .com.feilong.security.oneway.MD5Util com.feilong.security.oneway.SHA1Util com.feilong.security.symmetric.AesUtil 等
 
