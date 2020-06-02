@@ -14,9 +14,9 @@ hutool 和feilong 都是JAVA 届非常优秀的开源工具类库 , hutool https
 |主页 | -| https://www.hutool.cn/
 |帮助文档 | -| https://www.hutool.cn/docs/#/
 |license | Apache-2.0 (可用于闭源,修改过的文件需要放置版权说明) | MulanPSL2 (木兰宽松许可证)
-|最新版本 | 3.0.2| 5.3.3
+|最新版本 | 3.0.3| 5.3.3
 |对应JDK | JDK8| JDK8
-|默认依赖 |org.slf4j:slf4j-api:jar:1.7.30 | 无
+|默认依赖 |无 | 无
 |===
 
 

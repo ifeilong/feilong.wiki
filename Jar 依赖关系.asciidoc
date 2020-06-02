@@ -4,14 +4,12 @@
 
 下面罗列依赖关系
 
-## 默认依赖
-
-* org.slf4j:slf4j-api:jar:1.7.30
 
 ## 可选依赖
 
 ### 使用 加密解密 功能 
-.com.feilong.security.oneway.MD5Util com.feilong.security.oneway.SHA1Util com.feilong.security.symmetric.AesUtil 等
+
+.com.feilong.security.oneway.Sm3Util
 
 需自行依赖
 
@@ -24,7 +22,6 @@
 	<version>1.55</version>
 </dependency>
 ```
-
 
 ### 使用 velocity 模板 功能 
 .com.feilong.template.TemplateUtil

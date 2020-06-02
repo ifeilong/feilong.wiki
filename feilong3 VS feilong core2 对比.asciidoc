@@ -11,7 +11,7 @@ feilong 是JAVA 届非常优秀的开源工具类库
 
 |发布仓库| maven中央仓库 | github私有仓库
 |JDK | 8 | 7
-|默认依赖| `slf4j` |
+|默认依赖| 无 |
 `slf4j`
 
 `commons-lang3`
@@ -44,7 +44,7 @@ feilong3 已经发布到了中央仓库, 可以直接依赖引用
 <dependency>
 	<groupId>com.github.ifeilong</groupId>
 	<artifactId>feilong</artifactId>
-	<version>3.0.2</version>
+	<version>3.0.3</version>
 </dependency>
 ```
 
