@@ -44,7 +44,7 @@ feilong3 已经发布到了中央仓库, 可以直接依赖引用
 <dependency>
 	<groupId>com.github.ifeilong</groupId>
 	<artifactId>feilong</artifactId>
-	<version>3.0.3</version>
+	<version>3.0.5</version>
 </dependency>
 ```
 
