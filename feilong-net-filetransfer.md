@@ -56,7 +56,7 @@ Welcome to feilong-net-filetransfer
 <dependency>
     <groupId>com.github.ifeilong</groupId>
     <artifactId>feilong</artifactId>
-    <version>3.0.7</version>
+    <version>3.0.9</version>
 </dependency>
 ```
 
