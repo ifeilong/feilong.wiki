@@ -8,7 +8,8 @@
 
 ## 第1步: jar 依赖
 
-必要依赖
+必要依赖 (注意检查不要和项目已有的依赖重复了)
+
 ```XML
     <dependency>
       <groupId>com.github.ifeilong</groupId>
@@ -46,7 +47,7 @@
     </dependency>
 ```
 
-for test 和日志
+for test 和日志  (注意检查不要和项目已有的依赖重复了)
 
 ```XML
     <!--下面是for test 和日志-->
