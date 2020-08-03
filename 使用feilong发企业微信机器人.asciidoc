@@ -157,3 +157,86 @@ public class WxworkBotTagTest extends AbstractJUnit4SpringContextTests{
 
 执行这个单元测试, 你将会收到企业微信机器人发的消息
 
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/%E6%88%AA%E5%B1%8F2020-08-03%20%E4%B8%8B%E5%8D%883.33.22.png[]
+
+
+## 关于 WxworkBot
+
+com.feilong.net.wxwork.bot.WxworkBot 提供了2个易用的方法 
+
+- sendMessage(String) 发送普通消息,以及Markdown格式的消息
+- sendNewsMessage(Article...) 发送推送图文类型消息
+
+### sendMessage(String) 发送普通消息,以及Markdown格式的消息
+
+在上述 hello world示例中, 你可以看到发送简单消息,  也支持markdown格式的消息, 比如
+
+```JAVA
+    @Test
+    public void test(){
+        wxworkBot.sendMessage(
+                        "实时新增用户反馈<font color=\"warning\">132例</font>，请相关同事注意。\n" + "> 类型:<font color=\"comment\">用户反馈</font>\n"
+                                        + "> 普通用户反馈:<font color=\"comment\">117例</font>\n"
+                                        + "> VIP用户反馈:<font color=\"comment\">15例</font>");
+    }
+```
+
+效果:
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_f2754001-9493-419d-8a42-39e0525ab7ef.png[]
+
+
+### sendNewsMessage(Article...) 发送推送图文类型消息
+
+你还可以使用sendNewsMessage 来推送图文类型的消息,
+
+
+```JAVA
+
+package com.feilong.namespace;
+
+import org.junit.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit4.AbstractJUnit4SpringContextTests;
+
+import com.feilong.net.wxwork.bot.WxworkBot;
+import com.feilong.net.wxwork.bot.message.news.Article;
+
+@ContextConfiguration(locations = { "classpath*:wxbot.xml" })
+public class WxworkBotTagNewsMessageTest extends AbstractJUnit4SpringContextTests{
+
+    @Autowired
+    @Qualifier("wxworkBot")
+    private WxworkBot wxworkBot;
+
+    @Test
+    public void test(){
+        //是 标题，不超过128个字节，超过会自动截断
+        String title = "提醒您,点击填Timesheet";
+
+        //描述，不超过512个字节，超过会自动截断
+        String description = "@all 点我直接填写Jira Timesheet" + "\n\n" + "我爱工作,工作使我快乐";
+
+        //"点我直接填写Jira Timesheet",
+        String url = "http://jira.xxx.cn/plugins/servlet/aio-ts/bridge/pages/aiotimeentry";
+        String img = "https://timgsa.baidu.com/timg?image&quality=80&size=b9999_10000&sec=1585320605587&di=9424f8862476b2ce819ac9f5637567b1&imgtype=0&src=http%3A%2F%2Fimgsrc.baidu.com%2Fimgad%2Fpic%2Fitem%2F503d269759ee3d6d55e89bf048166d224f4adeda.jpg";
+
+        wxworkBot.sendNewsMessage(new Article(title, description, url, img));
+    }
+}
+
+
+```
+
+效果:
+
+
+image::https://ifeilong.oss-cn-beijing.aliyuncs.com/%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_3f50d0cf-98ad-4159-85ae-bda7c9965c18.png[]
+
+
+--完
+
+
+
