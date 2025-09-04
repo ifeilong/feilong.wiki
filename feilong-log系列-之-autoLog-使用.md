@@ -159,14 +159,18 @@ public class RpcCustomFixedContextLogCreator implements CustomFixedContextLogCre
 
 ​创建目录​：在 resources下创建 META-INF/services文件夹。
 
-​配置文件命名​：创建一个文件，其名称必须是服务接口的全限定名​（包名+接口名），com.feilong.context.log.CustomFixedContextLogCreator
+​配置文件命名​：创建一个文件，其名称必须是服务接口的全限定名​（包名+接口名），```com.feilong.context.log.CustomFixedContextLogCreator```
 
 ​文件内容​：在该文件中，每行写一个实现类的全限定名。如果多个实现，每行一个。
 
+```
 src/main/resources/META-INF/services/com.feilong.context.log.CustomFixedContextLogCreator
+```
 
 文件里写上实现类 
+```
 com.xxx.xxx.BackendCustomFixedContextLogCreator
+```
 
 具体参见 https://github.com/ifeilong/feilong/issues/789
 
@@ -179,7 +183,6 @@ com.xxx.xxx.BackendCustomFixedContextLogCreator
 • 解耦设计：业务代码无需硬编码上下文获取逻辑。
 
 • 灵活适配：通过SPI支持各项目按需定制（后台、RPC、任务调度等）。
-
 
 
 
